@@ -3,9 +3,9 @@ const path = require('path');
 
 const USERNAME = 'Kalidaskj';
 
-let montserratB64 = '';
+let spaceGroteskB64 = '';
 try {
-  montserratB64 = require('./montserrat-base64.js');
+  spaceGroteskB64 = require('./spacegrotesk-base64.js');
 } catch (e) {
   // fallback if file not found
 }
@@ -73,15 +73,15 @@ function createExpandedSVG(stats) {
   const width = 840;
   const height = 280;
 
-  const fontFaceStyle = montserratB64
+  const fontFaceStyle = spaceGroteskB64
     ? `@font-face {
-      font-family: 'Montserrat';
+      font-family: 'Space Grotesk';
       font-style: normal;
       font-weight: 700 900;
       font-display: swap;
-      src: url('data:font/woff2;base64,${montserratB64}') format('woff2');
+      src: url('data:font/woff2;base64,${spaceGroteskB64}') format('woff2');
     }`
-    : `@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&display=swap');`;
+    : `@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&display=swap');`;
 
   return `<svg xmlns="http://www.w3.org/2000/svg"
      width="${width}"
@@ -91,8 +91,8 @@ function createExpandedSVG(stats) {
   <style>
     ${fontFaceStyle}
     text {
-      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      font-weight: 800;
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-weight: 700;
     }
   </style>
 
